@@ -1,8 +1,23 @@
 # Supplementary Lean development
 
-This is a source snapshot of the accompanying formal development. It is
-supplementary to the mathematical proofs in the paper; it is not a
-formalization of every result or every current parameter.
+This extension of the paper's `v3.0.1` artifact formalizes the
+existence assertion of STOC submission #1597, Theorem 1.2, and Theorem 4.1.
+The endpoint is `TernarySyncAudit.ternary_synchronization_2001_2002`:
+for every natural number `n` it gives a stream over `Fin 3` whose first
+`n` symbols satisfy the strict synchronization inequality at `2001/2002`.
+
+The submission cites the frozen
+[`v3.0.1` snapshot](https://github.com/xxxhhbb/ternary-synchronization-strings-artifact/tree/v3.0.1/paper-2026-11-03).
+The end-to-end existence proof is a subsequent update.
+
+- `FormalAudit/SquareFreeOuter.lean` constructs the outer stream and proves
+  that it is square-free by strong induction on prefix length.
+- `FormalAudit/CurrentEvents.lean` instantiates the finite asymmetric local
+  lemma on the actual branch-choice space for cutoff and deletion
+  denominator 1000.
+- `FormalAudit/CurrentHeadline.lean` supplies the exact
+  `CurrentEqualBlockGap` existence premise and applies the existing
+  deterministic lift.
 
 ## Reproduction
 
@@ -32,8 +47,8 @@ builds; the committed source contains no build cache.
 * `CurrentSynchronizationLift.lean` proves the exact deterministic lift from
   equal adjacent intervals at deficit `1/1000` to the strict synchronization
   parameter `2001/2002`. Its headline theorem explicitly takes existence of
-  the equal-block gap at every length as a premise. The file is not a
-  stand-alone construction of those outputs.
+  the equal-block gap at every length as a premise. The new
+  `current_equal_block_gap_exists` theorem discharges this premise.
 * Other modules contain the finite-codeword, probability, witness-tree,
   counting and resampling developments imported by `FormalAudit.lean`.
   Their statements, including all parameters and hypotheses, define their
@@ -57,6 +72,6 @@ and `Quot.sound`. The generated native-decision dependency is not an
 omitted premise; it identifies the compiler-backed trust used by those
 finite computations.
 
-The development is published so that readers can inspect and rebuild these
-specific results. No claim of complete formal verification of the paper is
-made.
+The existence endpoint inherits the compiler-backed finite decision proof
+for the six-codeword boundary checks. The submission's cited binary lower
+bound and the remaining results listed above are outside this extension.

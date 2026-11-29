@@ -32,3 +32,19 @@ TernarySyncAudit.concreteBounded_expected_runtime_le_explicit {N : ℕ} (positiv
 'TernarySyncAudit.concreteBounded_expected_runtime_le_explicit' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+TernarySyncAudit.ternaryOuter_squareFree : OuterSquareFree ternaryOuter
+'TernarySyncAudit.ternaryOuter_squareFree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ five_block_short_windows_have_mismatch._native.native_decide.ax_1_1]
+TernarySyncAudit.current_equal_block_gap_exists (n : ℕ) : ∃ stream, CurrentEqualBlockGap stream n
+'TernarySyncAudit.current_equal_block_gap_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ five_block_short_windows_have_mismatch._native.native_decide.ax_1_1]
+TernarySyncAudit.ternary_synchronization_2001_2002 (n : ℕ) :
+  ∃ stream, IsEpsilonSynchronizationString stream n (2001 / 2002)
+'TernarySyncAudit.ternary_synchronization_2001_2002' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ five_block_short_windows_have_mismatch._native.native_decide.ax_1_1]

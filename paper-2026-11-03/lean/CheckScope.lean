@@ -14,3 +14,10 @@ open TernarySyncAudit
 #print axioms concrete_synchronization_string_abundance
 #check concreteBounded_expected_runtime_le_explicit
 #print axioms concreteBounded_expected_runtime_le_explicit
+
+#check ternaryOuter_squareFree
+#print axioms ternaryOuter_squareFree
+#check current_equal_block_gap_exists
+#print axioms current_equal_block_gap_exists
+#check ternary_synchronization_2001_2002
+#print axioms ternary_synchronization_2001_2002

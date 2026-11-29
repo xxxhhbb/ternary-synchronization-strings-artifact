@@ -78,3 +78,4 @@ import FormalAudit.CurrentDeletionBallAnalytic
 import FormalAudit.CurrentIntervalEntropy
 import FormalAudit.CurrentNumerics
 import FormalAudit.CurrentSynchronizationLift
+import FormalAudit.CurrentHeadline
